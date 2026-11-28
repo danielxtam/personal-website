@@ -1,0 +1,199 @@
+/* Colors: change these and the whole site updates. */
+:root {
+  --bg: #ffffff;
+  --text: #3f3f46;
+  --strong: #18181b;
+  --secondary: #52525b;
+  --muted: #71717a;
+  --line: #e4e4e7;
+  --link-line: #d4d4d8;
+  --selection: #d4d4d8;
+  --flake: #aebccd;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #09090b;
+    --text: #d4d4d8;
+    --strong: #f4f4f5;
+    --secondary: #a1a1aa;
+    --muted: #a1a1aa;
+    --line: #27272a;
+    --link-line: #52525b;
+    --selection: #52525b;
+    --flake: #f4f4f5;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--selection); }
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 5rem;
+}
+
+/* Links */
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--link-line);
+  text-underline-offset: 4px;
+}
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+/* Header */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 2rem 0;
+}
+.site-name {
+  color: var(--strong);
+  font-weight: 600;
+  text-decoration: none;
+}
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-size: 0.875rem;
+}
+.site-header nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.site-header nav a:hover { color: var(--strong); }
+
+/* Hero */
+.hero { padding-top: 3rem; }
+h1 {
+  margin: 0;
+  color: var(--strong);
+  font-size: clamp(2.25rem, 6vw, 3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.intro {
+  max-width: 65ch;
+  margin: 1.5rem 0 0;
+  color: var(--secondary);
+  font-size: 1.125rem;
+}
+
+/* Sections */
+section[id] {
+  padding-top: 4rem;
+  scroll-margin-top: 1rem;
+}
+h2 {
+  margin: 0 0 1.5rem;
+  color: var(--strong);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+h3 {
+  margin: 0;
+  color: var(--strong);
+  font-size: 1rem;
+  font-weight: 500;
+}
+p { margin: 0; }
+.prose { max-width: 65ch; }
+.prose p + p { margin-top: 1rem; }
+
+/* Experience and projects */
+.entries, .links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.entries { display: grid; gap: 2rem; }
+.entries li p:not(.meta) { margin-top: 0.25rem; color: var(--secondary); }
+.meta {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .hero { padding-top: 5rem; }
+  .entry {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 1.5rem;
+  }
+  .entry .meta { margin-top: 0; }
+}
+
+/* Contact */
+.links {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+footer {
+  margin-top: 6rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Snowfall: a few small, slow flakes behind the content.
+   Only transform and opacity are animated, so it stays cheap to render. */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.snow span {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--flake);
+  filter: blur(0.6px);
+  opacity: 0;
+  animation: snowfall var(--dur) linear var(--delay) infinite;
+}
+@keyframes snowfall {
+  0%   { transform: translate3d(0, -4vh, 0); opacity: 0; }
+  10%  { opacity: var(--o); }
+  50%  { transform: translate3d(var(--drift), 52vh, 0); }
+  90%  { opacity: var(--o); }
+  100% { transform: translate3d(0, 104vh, 0); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+}
