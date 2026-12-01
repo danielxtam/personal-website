@@ -19,6 +19,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
 
+    <link rel="icon" href="images/icon.ico">
+
   <!-- Helps search engines connect this site to your name -->
   <script type="application/ld+json">
   {
@@ -29,7 +31,7 @@
     "jobTitle": "Software Developer",
     "sameAs": [
       "https://github.com/danielxtam",
-      "https://www.linkedin.com/in/daniel-tam-5663362aa/"
+      "https://www.linkedin.com/in/danielxtam/"
     ]
   }
   </script>
@@ -55,34 +57,42 @@
     <header class="site-header">
       <a class="site-name" href="./">Daniel Tam</a>
       <nav aria-label="Main">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+        <a href="docs/resume.pdf" target="_blank">Resume</a>
+        <a href="mailto:danielxtam@gmail.com">Contact</a>
+        <a href="https://www.linkedin.com/in/danielxtam/">
+            <img class="socials"src="images/linkedin.svg" alt="LinkedIn Logo" width="24" height="24">
+        </a>
+        <a href="https://github.com/danielxtam">
+            <img class="socials" src="images/github.svg" alt="GitHub Logo" width="24" height="24">
+        </a>
       </nav>
     </header>
 
     <main>
-      <section class="hero">
-        <h1>Hi!</h1>
-        <p class="intro">I’m a software developer who likes clear interfaces and code that is easy to read. This is where you can find information all about me.</p>
-      </section>
-
-      <section id="about">
-        <h2>About</h2>
-        <div class="prose">
-          <p>I’m a developer based in Ottawa and the GTA.</p>
-        </div>
+      <section class="main">
+        <h1>Hey!</h1>
+        <p class="intro">I’m a software developer who likes clean interfaces and code that is easy to read. This is where you can find information all about me.</p>
       </section>
 
       <section id="experience">
         <h2>Experience</h2>
         <ul class="entries">
           <li class="entry">
-            <p class="meta">June 2025 – August 2026</p>
             <div>
-              <h3>QA @ Global Affairs Canada</h3>
-              <p>Description</p>
+              <h3>Quality Assurance Engineer @ Global Affairs Canada</h3>
+              <p class="meta">June 2025 – August 2026</p>
+            </div>
+          </li>
+          <li class="entry">
+            <div>
+              <h3>Teaching Assistant @ Carleton University</h3>
+              <p class="meta">January 2025 – April 2025</p>
+            </div>
+          </li>
+          <li class="entry">
+            <div>
+              <h3>Web Developer Intern @ bizZone</h3>
+              <p class="meta">September 2021 – January 2022</p>
             </div>
           </li>
         </ul>
@@ -92,19 +102,19 @@
         <h2>Projects</h2>
         <ul class="entries">
           <li>
-            <h3><a href="">Project One</a></h3>
-            <p>About</p>
-            <p class="meta">Technologies/Languages</p>
+            <h3><a href="https://github.com/danielxtam/sustainify">Sustainify</a></h3>
+            <p class="meta">Python, JavaScript, Flask, HTML, CSS</p>
           </li>
-        </ul>
-      </section>
 
-      <section id="contact">
-        <h2>Contact</h2>
-        <p class="prose">The best way to reach me is by email at <a href="mailto:danielxtam@gmail.com">danielxtam@gmail.com</a>.</p>
-        <ul class="links">
-          <li><a href="https://github.com/danielxtam">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/daniel-tam-5663362aa/">LinkedIn</a></li>
+          <li>
+            <h3><a href="https://github.com/danielxtam/Ghost-Hunter-Simulation">Ghost Hunter Simulation</a></h3>
+            <p class="meta">C</p>
+          </li>
+
+          <li>
+            <h3><a href="https://github.com/danielxtam/watchbox">WatchBox</a></h3>
+            <p class="meta">Python, SQL</p>
+          </li>
         </ul>
       </section>
     </main>

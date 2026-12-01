@@ -87,8 +87,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 }
 .site-header nav a:hover { color: var(--strong); }
 
-/* Hero */
-.hero { padding-top: 3rem; }
+/* Main */
+.main { padding-top: 3rem; }
 h1 {
   margin: 0;
   color: var(--strong);
@@ -123,8 +123,8 @@ h3 {
   font-weight: 500;
 }
 p { margin: 0; }
-.prose { max-width: 65ch; }
-.prose p + p { margin-top: 1rem; }
+.paragraphs { max-width: 65ch; }
+.paragraphs p + p { margin-top: 1rem; }
 
 /* Experience and projects */
 .entries, .links {
@@ -135,20 +135,14 @@ p { margin: 0; }
 .entries { display: grid; gap: 2rem; }
 .entries li p:not(.meta) { margin-top: 0.25rem; color: var(--secondary); }
 .meta {
-  margin-top: 0.25rem;
+  margin-top: 0rem;
   color: var(--muted);
   font-size: 0.875rem;
   line-height: 1.5rem;
 }
 
 @media (min-width: 640px) {
-  .hero { padding-top: 5rem; }
-  .entry {
-    display: grid;
-    grid-template-columns: 9rem 1fr;
-    gap: 1.5rem;
-  }
-  .entry .meta { margin-top: 0; }
+  .main { padding-top: 5rem; }
 }
 
 /* Contact */
@@ -164,6 +158,10 @@ footer {
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.875rem;
+}
+
+.socials {
+  filter: invert(1);
 }
 
 /* Snowfall: a few small, slow flakes behind the content.
