@@ -164,6 +164,17 @@ footer {
   filter: invert(1);
 }
 
+/* Bullet points */
+.points {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.points li {
+  margin-bottom: 0.25rem;
+}
+
 /* Snowfall: a few small, slow flakes behind the content.
    Only transform and opacity are animated, so it stays cheap to render. */
 .snow {
