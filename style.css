@@ -141,6 +141,29 @@ p { margin: 0; }
   line-height: 1.5rem;
 }
 
+/* Project title with a link button on the right */
+.project-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.button {
+  flex-shrink: 0;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s;
+}
+.button:hover {
+  color: var(--strong);
+  border-color: var(--muted);
+}
+
 @media (min-width: 640px) {
   .main { padding-top: 5rem; }
 }
